@@ -1,10 +1,18 @@
 # 最初のオーナーを登録する（docs/setup.md ⑦）。GitHub の「Actions」タブから手動で動かす。
 # 中身は scripts/create-owner.mts と同じ。すでにいるユーザーならオーナーとして登録し直す。
+# 「どの会社の本番か」で GitHub の Environment（nicoly / sunrise）を選ぶ（Phase 23）。合言葉はその Environment のもの。
 name: オーナーを登録
 
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: どの会社の本番か
+        type: choice
+        options:
+          - NICOLY
+          - サンライズ
+        default: NICOLY
       email:
         description: ログインに使うメールアドレス（Google アカウントのアドレス）
         required: true
@@ -22,8 +30,9 @@ defaults:
 
 jobs:
   create:
-    name: オーナーを登録
+    name: オーナーを登録（${{ inputs.target }}）
     runs-on: ubuntu-latest
+    environment: ${{ inputs.target == 'サンライズ' && 'sunrise' || 'nicoly' }}
     env:
       RAW_SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       RAW_SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -52,7 +61,7 @@ jobs:
             printf -v "$v" '%s' "$val"
           done
           if [ -n "$missing" ]; then
-            echo "::error::GitHub の Secrets に次の値が入っていません:$missing（docs/setup.md ④ を参照）"
+            echo "::error::GitHub の Secrets に次の値が入っていません:$missing（NICOLY は docs/setup.md ④、サンライズは docs/setup-sunrise.md ④ を参照）"
             exit 1
           fi
           if ! [[ "$SUPABASE_PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
