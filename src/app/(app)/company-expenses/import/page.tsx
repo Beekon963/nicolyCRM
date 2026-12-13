@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { FileDownIcon } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { parse } from "@/lib/date";
 import { monthParam } from "../../money/money-header";
 import { ExpenseImport } from "./expense-import";
 
-export const metadata = { title: "経費の取り込み・書き出し | NICOLY CRM" };
+export const metadata = { title: pageTitle("経費の取り込み・書き出し") };
 
 /** ★ 会社の経費の取り込み（今のスプレッドシートから）・書き出し（CSV）。オーナーだけ（Phase 16） */
 export default async function CompanyExpenseImportPage({ searchParams }: PageProps<"/company-expenses/import">) {

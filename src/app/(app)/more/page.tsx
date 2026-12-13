@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronRightIcon, LogOutIcon } from "lucide-react";
 import Link from "next/link";
 import { CountBadge } from "@/components/app/count-badge";
@@ -6,7 +7,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { getMenuCounts } from "@/lib/data/home";
 
-export const metadata = { title: "その他 | NICOLY CRM" };
+export const metadata = { title: pageTitle("その他") };
 
 export default async function MorePage() {
   const user = await requireMember();

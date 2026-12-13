@@ -1,8 +1,9 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/app/page-header";
 
-export const metadata = { title: "設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("設定") };
 
 const ITEMS = [
   { href: "/settings/users", label: "ユーザー", description: "管理者の招待・無効化" },

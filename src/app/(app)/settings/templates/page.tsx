@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { TEMPLATE_KIND } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { TemplateEditor } from "./template-editor";
 
-export const metadata = { title: "文面テンプレート | 設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("文面テンプレート | 設定") };
 
 export default async function TemplatesPage() {
   await requireOwner();

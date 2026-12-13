@@ -1,9 +1,10 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { InboxClient } from "./inbox-client";
 
-export const metadata = { title: "LINE から入れる | NICOLY CRM" };
+export const metadata = { title: pageTitle("LINE から入れる") };
 
 /**
  * 「LINE の文を貼るだけ」（Phase 18）。件数の報告・稼働可能日・募集の文・案件詳細・打診の返事を見分けて、

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
@@ -39,5 +40,5 @@ export default async function MasterPage({ params }: PageProps<"/settings/master
 
 export async function generateMetadata({ params }: PageProps<"/settings/masters/[kind]">) {
   const { kind } = await params;
-  return { title: `${isMasterKind(kind) ? MASTER_KINDS[kind].title : "設定"} | 設定 | NICOLY CRM` };
+  return { title: pageTitle(isMasterKind(kind) ? MASTER_KINDS[kind].title : "設定", "設定") };
 }

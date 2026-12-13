@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
@@ -6,7 +7,7 @@ import { selectAll } from "@/lib/supabase/select-all";
 import { createClient } from "@/lib/supabase/server";
 import { LineImport } from "./line-import";
 
-export const metadata = { title: "LINEのトーク履歴 | データ取り込み | NICOLY CRM" };
+export const metadata = { title: pageTitle("LINEのトーク履歴 | データ取り込み") };
 
 /** LINE のトーク履歴から、過去の件数の報告と現場詳細を取り込む（Phase 11。オーナーのみ） */
 export default async function LineImportPage() {

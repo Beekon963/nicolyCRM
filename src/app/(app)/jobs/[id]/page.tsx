@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
@@ -6,7 +7,7 @@ import { getMasters } from "@/lib/data/masters";
 import { createClient } from "@/lib/supabase/server";
 import { JobDetail } from "./job-detail";
 
-export const metadata = { title: "案件 | NICOLY CRM" };
+export const metadata = { title: pageTitle("案件") };
 
 /** 案件の画面: 日程の表・候補の段階・LINE に貼る文（Phase 21） */
 export default async function JobPage({ params }: PageProps<"/jobs/[id]">) {

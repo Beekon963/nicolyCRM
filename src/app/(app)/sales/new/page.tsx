@@ -1,9 +1,10 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { CompanyForm } from "../company-form";
 
-export const metadata = { title: "会社を登録 | NICOLY CRM" };
+export const metadata = { title: pageTitle("会社を登録") };
 
 export default async function NewCompanyPage({ searchParams }: PageProps<"/sales/new">) {
   const user = await requireMember();

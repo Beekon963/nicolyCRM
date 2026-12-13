@@ -2,11 +2,20 @@
 # 自動では動かない。GitHub の「Actions」タブで「Run workflow」を押したときだけ動く。
 # 「確認だけ」は反映される変更の一覧を出すだけで、本番は変わらない。
 # ダミーデータ（seed）は入れない。
+# 「どの会社の本番か」で GitHub の Environment（nicoly / sunrise）を選ぶ（Phase 23）。
+# 合言葉（Secrets）はその Environment のものを使う（Environment になければリポジトリの Secrets。NICOLY は今までどおり）。
 name: 本番のデータベースを更新
 
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: どの会社の本番か
+        type: choice
+        options:
+          - NICOLY
+          - サンライズ
+        default: NICOLY
       mode:
         description: 何をするか
         type: choice
@@ -16,7 +25,7 @@ on:
         default: 確認だけ（反映しない）
 
 concurrency:
-  group: production-db
+  group: production-db-${{ inputs.target }}
   cancel-in-progress: false
 
 permissions:
@@ -29,8 +38,9 @@ defaults:
 
 jobs:
   db:
-    name: 本番のデータベース
+    name: 本番のデータベース（${{ inputs.target }}）
     runs-on: ubuntu-latest
+    environment: ${{ inputs.target == 'サンライズ' && 'sunrise' || 'nicoly' }}
     env:
       RAW_SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       RAW_SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
@@ -57,13 +67,14 @@ jobs:
             printf -v "$v" '%s' "$val"
           done
           if [ -n "$missing" ]; then
-            echo "::error::GitHub の Secrets に次の値が入っていません:$missing（docs/setup.md ④ を参照）"
+            echo "::error::GitHub の Secrets に次の値が入っていません:$missing（NICOLY は docs/setup.md ④、サンライズは docs/setup-sunrise.md ④ を参照）"
             exit 1
           fi
           if ! [[ "$SUPABASE_PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
             echo "::error::Secrets の SUPABASE_PROJECT_REF が正しくありません。Supabase の URL（https://○○○.supabase.co）の ○○○ の部分（英小文字20文字）を入れてください"
             exit 1
           fi
+          echo "対象: ${{ inputs.target }}（Environment: ${{ inputs.target == 'サンライズ' && 'sunrise' || 'nicoly' }}）" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:

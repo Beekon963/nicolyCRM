@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { ExpenseList, type ExpenseRow } from "./expense-list";
 
-export const metadata = { title: "交通費・経費の承認 | NICOLY CRM" };
+export const metadata = { title: pageTitle("交通費・経費の承認") };
 
 const TABS = [
   { value: "pending", label: "未承認" },

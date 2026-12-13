@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { EmptyState } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +14,7 @@ import { MoneyHeader, monthParam, StatTile } from "../money-header";
 import { AddReferralBonus, AdjustmentForm, RemoveAdjustment } from "./adjustments";
 import { PaidBar, PaidToggle } from "./paid";
 
-export const metadata = { title: "支払い | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("支払い | お金") };
 
 /** ★ 支払い（スタッフ別の報酬と明細。月末締め・翌月払い） */
 export default async function PaymentsPage({ searchParams }: PageProps<"/money/payments">) {

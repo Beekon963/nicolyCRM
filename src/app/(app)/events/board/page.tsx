@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/app/page-header";
@@ -19,7 +20,7 @@ import { SheetExport } from "./sheet-export";
 import { SheetSyncNote } from "./sheet-sync-note";
 import { ShareLink } from "./share-link";
 
-export const metadata = { title: "稼働表 | NICOLY CRM" };
+export const metadata = { title: pageTitle("稼働表") };
 
 export default async function BoardPage({ searchParams }: PageProps<"/events/board">) {
   const me = await requireMember();

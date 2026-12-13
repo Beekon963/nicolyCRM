@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { RefreshCwIcon, TrashIcon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { copyText, ShareButtons } from "@/components/app/share-buttons";
@@ -28,7 +29,7 @@ function useAction() {
 
 export function MypageUrlCard({ staffId, name, url }: { staffId: string; name: string; url: string }) {
   const [pending, run] = useAction();
-  const text = `${name}さん\nNICOLY のマイページです。打診への回答・実績報告・稼働可能日の提出はここからできます。ホーム画面に追加しておくと便利です。\n${url}`;
+  const text = `${name}さん\n${BRAND.name} のマイページです。打診への回答・実績報告・稼働可能日の提出はここからできます。ホーム画面に追加しておくと便利です。\n${url}`;
   return (
     <div className="flex flex-col gap-3">
       <button

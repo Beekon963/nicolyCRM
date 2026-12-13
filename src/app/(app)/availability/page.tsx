@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,7 @@ import { renderTemplate } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { RequestButtons } from "./request-buttons";
 
-export const metadata = { title: "稼働可能日の提出状況 | NICOLY CRM" };
+export const metadata = { title: pageTitle("稼働可能日の提出状況") };
 
 /** 対象月の締切（翌月分は前月の締切日。要件 §4.6） */
 function deadlineFor(month: string, day: number) {

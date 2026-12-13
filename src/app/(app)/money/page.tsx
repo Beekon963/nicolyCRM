@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { AlertTriangleIcon } from "lucide-react";
 import Link from "next/link";
 import { MoneyBars } from "@/components/app/money-bars";
@@ -11,7 +12,7 @@ import { formatYen, type Split, targetProgress } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { MoneyHeader, monthParam, StatTile } from "./money-header";
 
-export const metadata = { title: "お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("お金") };
 
 const total = (s: Split) => s.confirmed + s.estimate;
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : null);

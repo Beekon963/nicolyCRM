@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { getAcademyLinks } from "@/lib/data/academy";
@@ -5,7 +6,7 @@ import { selectAll } from "@/lib/supabase/select-all";
 import { createClient } from "@/lib/supabase/server";
 import { AcademyImport } from "./academy-import";
 
-export const metadata = { title: "アカデミーの進み具合 | スタッフ | NICOLY CRM" };
+export const metadata = { title: pageTitle("アカデミーの進み具合 | スタッフ") };
 
 /** NICOLY アカデミーの進み具合を取り込む（Phase 14。オーナー・管理者。お金の情報はない） */
 export default async function AcademyImportPage() {

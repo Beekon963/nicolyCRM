@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { EmptyState } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +9,7 @@ import { getMasters } from "@/lib/data/masters";
 import { formatYen, type InvoiceLine } from "@/lib/money";
 import { MoneyHeader, monthParam, StatTile } from "../money-header";
 
-export const metadata = { title: "請求 | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("請求 | お金") };
 
 /** ★ 請求（取引先別の請求額と、現場ごとの明細。月末締め） */
 export default async function InvoicesPage({ searchParams }: PageProps<"/money/invoices">) {

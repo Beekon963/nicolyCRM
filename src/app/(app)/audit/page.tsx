@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FilterBar } from "@/components/app/filter-bar";
@@ -9,7 +10,7 @@ import { requireOwner } from "@/lib/auth";
 import { formatShortJa, formatTimeJst, todayJst, toJstDateString } from "@/lib/date";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "変更履歴 | NICOLY CRM" };
+export const metadata = { title: pageTitle("変更履歴") };
 
 const ACTION = { insert: "追加", update: "変更", delete: "削除" } as const;
 const PAGE = 50;

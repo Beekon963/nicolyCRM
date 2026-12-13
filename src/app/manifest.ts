@@ -1,11 +1,12 @@
+import { BRAND } from "@/lib/brand";
 import type { MetadataRoute } from "next";
 
 /** 管理画面の PWA 設定（ホーム画面に追加できる）。マイページは /m/[鍵]/manifest.webmanifest */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NICOLY CRM",
-    short_name: "NICOLY",
-    description: "NICOLY 社内CRM",
+    name: BRAND.appName,
+    short_name: BRAND.name,
+    description: BRAND.description,
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -13,9 +14,9 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#ffffff",
     lang: "ja",
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: BRAND.icons.icon192, sizes: "192x192", type: "image/png" },
+      { src: BRAND.icons.icon512, sizes: "512x512", type: "image/png" },
+      { src: BRAND.icons.maskable512, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

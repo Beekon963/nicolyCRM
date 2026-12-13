@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/app/page-header";
@@ -7,7 +8,7 @@ import { getStatements } from "@/lib/data/statements";
 import { MoneyHeader, monthParam } from "../money-header";
 import { SummarySheet } from "./sheets";
 
-export const metadata = { title: "支払明細書 | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("支払明細書 | お金") };
 
 /** ★ 支払明細書の一覧（Phase 13）。一人ずつの明細書へ。一覧・全員分を PDF に保存できる */
 export default async function StatementsPage({ searchParams }: PageProps<"/money/statements">) {

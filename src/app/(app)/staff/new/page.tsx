@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
 import { createClient } from "@/lib/supabase/server";
 import { StaffForm } from "../staff-form";
 
-export const metadata = { title: "スタッフを登録 | NICOLY CRM" };
+export const metadata = { title: pageTitle("スタッフを登録") };
 
 export default async function NewStaffPage() {
   const user = await requireMember();

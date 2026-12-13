@@ -1,9 +1,10 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { eventFormOptions } from "@/lib/data/event-form-options";
 import { EventForm } from "../event-form";
 
-export const metadata = { title: "まとめて作る | NICOLY CRM" };
+export const metadata = { title: pageTitle("まとめて作る") };
 
 export default async function BulkEventsPage() {
   await requireMember();

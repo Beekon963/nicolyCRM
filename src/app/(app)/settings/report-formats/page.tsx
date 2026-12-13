@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
@@ -6,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AliasEditor } from "./alias-editor";
 import { ReportFormatList } from "./report-format-list";
 
-export const metadata = { title: "日報のフォーマット | 設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("日報のフォーマット | 設定") };
 
 /** ★ 日報のフォーマット（取引先ごとの LINE 用の書式）。オーナーだけが作る・直す */
 export default async function ReportFormatsPage() {

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { aiConfigured } from "@/lib/ai/config";
@@ -5,7 +6,7 @@ import { getCompanyExpense, getExpenseChoices, getPayers, receiptLink } from "@/
 import { monthOf } from "@/lib/date";
 import { ExpenseForm } from "../expense-form";
 
-export const metadata = { title: "経費を直す | NICOLY CRM" };
+export const metadata = { title: pageTitle("経費を直す") };
 
 /** ★ 会社の経費を直す・取り消す（Phase 16。オーナーだけ） */
 export default async function CompanyExpensePage({ params }: PageProps<"/company-expenses/[id]">) {

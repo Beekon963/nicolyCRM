@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
@@ -6,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { StaffForm } from "../../staff-form";
 import { memoForEdit } from "@/lib/staff-memo";
 
-export const metadata = { title: "スタッフを編集 | NICOLY CRM" };
+export const metadata = { title: pageTitle("スタッフを編集") };
 
 export default async function EditStaffPage({ params }: PageProps<"/staff/[id]/edit">) {
   await requireMember();

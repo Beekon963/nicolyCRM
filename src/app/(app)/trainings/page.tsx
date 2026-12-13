@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
@@ -12,7 +13,7 @@ import { SlotList } from "./slot-list";
 import { TrainingLink } from "./training-link";
 import { TrainingSettingsButton } from "./training-settings";
 
-export const metadata = { title: "研修の予約 | NICOLY CRM" };
+export const metadata = { title: pageTitle("研修の予約") };
 
 /** オンライン研修の日程調整（TimeRex のような予約）。枠を作って予約用リンクを送る */
 export default async function TrainingsPage({ searchParams }: PageProps<"/trainings">) {

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronLeftIcon, ChevronRightIcon, ReplaceIcon } from "lucide-react";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
@@ -10,7 +11,7 @@ import { renderReport } from "@/lib/report-format";
 import { cn } from "@/lib/utils";
 import { ReportText } from "./report-text";
 
-export const metadata = { title: "日報 | 実績確認 | NICOLY CRM" };
+export const metadata = { title: pageTitle("日報 | 実績確認") };
 
 /** その日の日報を、取引先ごとのフォーマットの文章にして LINE にコピーする */
 export default async function DailyReportPage({ searchParams }: PageProps<"/results/daily">) {

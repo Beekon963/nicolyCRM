@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import "server-only";
 import { strToU8 } from "fflate";
 import { toCsv } from "@/lib/csv";
@@ -81,7 +82,7 @@ const csvFile = (rows: unknown[][], filename: string): ExportFile => ({ ok: true
 export async function buildExport(kind: ExportKind, month: string): Promise<ExportFile> {
   if (kind === "backup") {
     const today = todayJst();
-    return { ok: true, body: await buildBackupZip(today), filename: `NICOLY_全データ_${today}.zip`, contentType: "application/zip" };
+    return { ok: true, body: await buildBackupZip(today), filename: `${BRAND.name}_全データ_${today}.zip`, contentType: "application/zip" };
   }
   const money = await getMonthMoney(month);
   const masters = await getMasters();

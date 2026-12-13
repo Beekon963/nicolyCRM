@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { monthOf, nextMonth, todayJst } from "@/lib/date";
 import { createClient } from "@/lib/supabase/server";
 import { TargetsForm } from "./targets-form";
 
-export const metadata = { title: "月次目標 | 設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("月次目標 | 設定") };
 
 /** ★ 月次目標（売上・粗利。オーナーだけ） */
 export default async function TargetsPage() {

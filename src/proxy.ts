@@ -8,13 +8,30 @@ import { NextResponse, type NextRequest } from "next/server";
  * - マイページ・見るだけリンクは URL の鍵が漏れないよう Referrer を送らない・キャッシュしない
  */
 // /api/cron/ は Cron 用（中で CRON_SECRET を確かめる）
-const PUBLIC_PATHS = ["/login", "/auth/", "/m/", "/s/", "/t/", "/api/cron/", "/api/line/", "/manifest.webmanifest", "/robots.txt", "/icons/", "/logo.png"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/auth/",
+  "/m/",
+  "/s/",
+  "/t/",
+  "/api/cron/",
+  "/api/line/",
+  "/manifest.webmanifest",
+  "/robots.txt",
+  "/icons/",
+  "/logo.png",
+  "/brands/",
+];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // マイページ・稼働表の見るだけリンク・研修の予約（ログイン不要。鍵が漏れないよう Referrer を送らない・キャッシュしない）
-  if (pathname.startsWith("/m/") || pathname.startsWith("/s/") || pathname.startsWith("/t/")) {
+  if (
+    pathname.startsWith("/m/") ||
+    pathname.startsWith("/s/") ||
+    pathname.startsWith("/t/")
+  ) {
     const res = NextResponse.next();
     res.headers.set("Referrer-Policy", "no-referrer");
     res.headers.set("Cache-Control", "private, no-store");
@@ -32,10 +49,16 @@ export async function proxy(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet, headers) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value),
+          );
           response = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-          Object.entries(headers ?? {}).forEach(([k, v]) => response.headers.set(k, v));
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+          Object.entries(headers ?? {}).forEach(([k, v]) =>
+            response.headers.set(k, v),
+          );
         },
       },
     },
@@ -44,10 +67,16 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const loggedIn = Boolean(data?.claims?.sub);
 
-  if (!loggedIn && !PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p))) {
+  if (
+    !loggedIn &&
+    !PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+    url.search =
+      pathname === "/"
+        ? ""
+        : `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
     return NextResponse.redirect(url);
   }
 

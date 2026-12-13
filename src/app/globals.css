@@ -67,6 +67,14 @@
   --day-sun-bg: #f7f8fa;
 }
 
+/* サンライズ（Phase 23）: 社名・ロゴと一緒に、差し色をピンクに。文字は白い地で 4.5:1 以上（src/lib/brand.test.ts） */
+:root[data-brand="sunrise"] {
+  --brand: #be185d;
+  --brand-50: #fdf2f8;
+  --brand-100: #fce7f3;
+  --brand-700: #9d174d;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

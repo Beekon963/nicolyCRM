@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { PageHeader } from "@/components/app/page-header";
 import { Button } from "@/components/ui/button";
@@ -5,7 +6,7 @@ import { requireMember } from "@/lib/auth";
 import { listJobs } from "@/lib/data/jobs";
 import { JobsView } from "./jobs-view";
 
-export const metadata = { title: "案件 | NICOLY CRM" };
+export const metadata = { title: pageTitle("案件") };
 
 /** 案件の一覧（カード）とカンバン（Phase 21） */
 export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {

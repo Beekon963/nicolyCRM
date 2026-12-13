@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { eventFormOptions } from "@/lib/data/event-form-options";
 import { todayJst } from "@/lib/date";
 import { NewJobClient } from "./new-job-client";
 
-export const metadata = { title: "案件を作る | NICOLY CRM" };
+export const metadata = { title: pageTitle("案件を作る") };
 
 /** 取引先からの案件の文（日付・会場・人数の一覧）を貼って、案件と現場をまとめて作る（Phase 21） */
 export default async function NewJobPage({ searchParams }: PageProps<"/jobs/new">) {
