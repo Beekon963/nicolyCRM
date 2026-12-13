@@ -28,7 +28,11 @@ export const BRANDS: Record<BrandKey, Brand> = {
     appName: "NICOLY CRM",
     description: "NICOLY 社内CRM",
     logo: { src: "/logo.png", width: 36, height: 28 },
-    icons: { icon192: "/icons/icon-192.png", icon512: "/icons/icon-512.png", maskable512: "/icons/maskable-512.png" },
+    icons: {
+      icon192: "/icons/icon-192.png",
+      icon512: "/icons/icon-512.png",
+      maskable512: "/icons/maskable-512.png",
+    },
   },
   sunrise: {
     key: "sunrise",
@@ -36,17 +40,32 @@ export const BRANDS: Record<BrandKey, Brand> = {
     appName: "サンライズ CRM",
     description: "サンライズ 社内CRM",
     logo: { src: "/brands/sunrise/logo.png", width: 36, height: 36 },
-    icons: { icon192: "/brands/sunrise/icons/icon-192.png", icon512: "/brands/sunrise/icons/icon-512.png", maskable512: "/brands/sunrise/icons/maskable-512.png" },
+    icons: {
+      icon192: "/brands/sunrise/icons/icon-192.png",
+      icon512: "/brands/sunrise/icons/icon-512.png",
+      maskable512: "/brands/sunrise/icons/maskable-512.png",
+    },
   },
 };
 
 /** 環境変数の値をブランドの名前にする（知らない値・未設定は NICOLY） */
-export function brandKey(raw: string | undefined = process.env.NEXT_PUBLIC_BRAND): BrandKey {
+export function brandKey(
+  raw: string | undefined = process.env.NEXT_PUBLIC_BRAND,
+): BrandKey {
   return raw === "sunrise" ? "sunrise" : "nicoly";
 }
 
 /** この環境のブランド（ビルド時に決まる） */
 export const BRAND: Brand = BRANDS[brandKey()];
+
+/** ロゴを高さ height（px）で出すときの幅と高さ。ロゴの縦横比を保つ（NICOLY は横長、サンライズは正方形） */
+export function logoSize(
+  height: number,
+  key: BrandKey = BRAND.key,
+): { width: number; height: number } {
+  const { logo } = BRANDS[key];
+  return { width: Math.round((height * logo.width) / logo.height), height };
+}
 
 /** ブラウザのタブに出す題名（「稼働表 | NICOLY CRM」の形。空の部分は飛ばす） */
 export function pageTitle(...parts: (string | null | undefined)[]): string {
