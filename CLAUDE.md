@@ -148,7 +148,7 @@ npm run test:db      # DB・権限のテスト（ローカルの Supabase が必
 npm run test:e2e     # 画面テスト（スマホ幅 375px と PC）。npm run build && npm run start:e2e で本番ビルドを起動してから（AI は偽の Anthropic e2e/mock-anthropic.mjs に聞く）
 ```
 
-- 画面テストは、ポート 3000 で動いているサーバーがあればそれを使う（`reuseExistingServer`）。別のビルド（例: `NEXT_PUBLIC_BRAND=sunrise`）を確かめたあとは、`next start` だけでなく子プロセスの `next-server` も止めてから回す（残っていると画面テストがそちらに当たる）。
+- 画面テストは、ポート 3000 で動いているサーバーがあればそれを使う（`reuseExistingServer`）。別のビルド（例: `NEXT_PUBLIC_BRAND=sunrise`）を確かめたあとは、`next start` だけでなく子プロセスの `next-server` も止め、`.next` を消してからビルドし直す（残っていると画面テストがそちらに当たる・前のブランドの出力が混ざる）。
 - 画面テストは DB にデータを足すので、気になったら `npm run db:reset` で作り直す。今日の日付で現場を作るテストは `cleanupEvent()` で後片付けする。
 - 画面テストは2つずつ同時に動く。予定・報告・稼働可能日を入れる人はダミーデータからくじ引きで選ばず、`makeStaff()` で作って `dropStaff()` で消す（同じ人を取り合って失敗するため）。取引先に書式・獲得項目を付けるときは `makeClient()` / `dropClient()`（`e2e/helpers/db.ts`）。
 - 開いてすぐ入力・保存する画面は `gotoReady()`（`e2e/helpers/layout.ts`）で開く。一覧の並びを読むときは、確かめたい行が出るのを待ってから読む。

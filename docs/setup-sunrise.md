@@ -92,7 +92,7 @@ NICOLY の合言葉はリポジトリの Secrets に入っています。サン�
 | `SUPABASE_SECRET_KEY` | サンライズの Secret key | Secret |
 | `CRON_SECRET` | 長いランダムな文字列（`docs/setup.md` ⑨〜⑫ と同じ考え方。NICOLY とは別の値） | Secret |
 
-- `NEXT_PUBLIC_BRAND` を入れ忘れると、画面が「NICOLY CRM」のまま公開されます。入れたあとは **Redeploy** してください（ビルドのときに決まる値です）
+- `NEXT_PUBLIC_BRAND` を入れ忘れると、画面が「NICOLY CRM」のまま公開されます。入れたあとは **Redeploy** してください（ビルドと実行の両方で使う値です。Vercel の環境変数は両方に渡ります）
 - 公開後の URL が `https://sunrise-crm.vercel.app` でなかった場合は、① の URL をその URL に書き換えてください
 - 独自ドメインを使う場合だけ、`NEXT_PUBLIC_SITE_URL` に `https://（独自ドメイン）` を入れて再デプロイしてください
 - 定期実行（LINE の送信・シートの読み書き）は `vercel.json` のとおり、このプロジェクトでも自動で動きます。使わない機能は設定でオフのままで問題ありません
