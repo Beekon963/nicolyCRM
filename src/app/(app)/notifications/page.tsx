@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { Badge, type Tone } from "@/components/ui/badge";
 import { requireMember } from "@/lib/auth";
@@ -9,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LineSettingsForm } from "./line-settings";
 import { MyLine } from "./my-line";
 
-export const metadata = { title: "LINE の通知 | NICOLY CRM" };
+export const metadata = { title: pageTitle("LINE の通知") };
 
 const KIND: Record<string, string> = {
   confirm: "スタッフに確定",

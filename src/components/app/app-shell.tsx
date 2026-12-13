@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { CalendarPlusIcon, ClipboardPasteIcon, LogOutIcon, MessageSquarePlusIcon, PlusIcon, ReceiptJapaneseYenIcon, SearchIcon, XIcon, MessageSquareTextIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,8 +28,8 @@ export function AppShell({ user, aiReady, children }: { user: AppUser; aiReady: 
       {/* PC: 左サイドバー */}
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r bg-background md:flex print:hidden">
         <Link href="/" className="flex items-center gap-2 px-4 py-4">
-          <Image src="/logo.png" alt="" width={36} height={28} />
-          <span className="text-lg font-bold">NICOLY CRM</span>
+          <Image src={BRAND.logo.src} alt="" width={BRAND.logo.width} height={BRAND.logo.height} />
+          <span className="text-lg font-bold">{BRAND.appName}</span>
         </Link>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2" aria-label="メニュー">
           {/* 毎日使う画面を上に、そのあとは見出しごとにまとめる */}
@@ -66,7 +67,7 @@ export function AppShell({ user, aiReady, children }: { user: AppUser; aiReady: 
         {/* 上部: 横断検索 */}
         <header className="sticky top-0 z-30 flex items-center gap-2 border-b bg-background/95 px-4 py-2 backdrop-blur print:hidden">
           <Link href="/" className="md:hidden" aria-label="ホーム">
-            <Image src="/logo.png" alt="" width={36} height={28} />
+            <Image src={BRAND.logo.src} alt="" width={BRAND.logo.width} height={BRAND.logo.height} />
           </Link>
           <form action="/search" className="relative flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />

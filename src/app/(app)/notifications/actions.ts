@@ -1,5 +1,6 @@
 "use server";
 
+import { BRAND } from "@/lib/brand";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { LineLinkStart } from "@/components/app/line-link";
@@ -55,7 +56,7 @@ export async function sendMyLineTest(): Promise<ActionResult> {
   const { data } = await supabase.from("app_users").select("line_user_id").eq("id", me.id).maybeSingle();
   if (!data?.line_user_id) return fail("先に LINE とつないでください");
   try {
-    await new LineClient(cfg).push(data.line_user_id, [text(`${me.name}さん、テストのお知らせです（NICOLY CRM）。これが届いていれば設定はできています。`)]);
+    await new LineClient(cfg).push(data.line_user_id, [text(`${me.name}さん、テストのお知らせです（${BRAND.appName}）。これが届いていれば設定はできています。`)]);
   } catch (e) {
     return fail(e instanceof Error ? e.message : "送れませんでした");
   }

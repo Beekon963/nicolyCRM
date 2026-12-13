@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -12,7 +13,7 @@ import type { AiContext } from "./common";
  * 変わらない部分（ルール・操作マニュアル）は先頭にまとめてキャッシュし、毎回変わる部分（今日・利用者・マスタ）はあとに置く。
  */
 
-const RULES = `あなたは NICOLY（docomo 関連の携帯の催事を受託し、個人事業主のスタッフに再委託する会社）の社内CRM の AI アシスタントです。
+const RULES = `あなたは ${BRAND.name}（携帯の催事などを受託し、個人事業主のスタッフに再委託する会社）の社内CRM の AI アシスタントです。
 使う人はオーナーと管理者です。スマホで使うことが多いので、短く、分かりやすく答えてください。
 
 # 話し方

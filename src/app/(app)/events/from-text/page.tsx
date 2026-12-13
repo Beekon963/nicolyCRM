@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { todayJst } from "@/lib/date";
 import { eventFormOptions } from "@/lib/data/event-form-options";
 import { FromTextClient } from "./from-text-client";
 
-export const metadata = { title: "募集の文から現場を作る | NICOLY CRM" };
+export const metadata = { title: pageTitle("募集の文から現場を作る") };
 
 /** 取引先の募集の文（LINE）を貼って、現場をまとめて作る（Phase 9） */
 export default async function EventsFromTextPage({ searchParams }: PageProps<"/events/from-text">) {

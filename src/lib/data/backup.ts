@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import "server-only";
 import { strToU8, zipSync } from "fflate";
 import { tablesToCsv } from "@/lib/export/backup-csv";
@@ -78,7 +79,7 @@ export async function buildBackupZip(today: string): Promise<Uint8Array> {
   }
   files["はじめにお読みください.txt"] = strToU8(
     [
-      `NICOLY CRM の全データ（${today} 時点）`,
+      `${BRAND.appName} の全データ（${today} 時点）`,
       "",
       "・テーブルごとに1つの CSV です（Excel で開けます。文字コードは UTF-8）。",
       "・マイページ・見るだけリンク・研修の予約の鍵は入れていません。",

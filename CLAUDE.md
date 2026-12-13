@@ -158,6 +158,7 @@ npm run test:e2e     # 画面テスト（スマホ幅 375px と PC）。npm run 
 
 ## その他
 
+- 会社ごとの見た目（社名・ロゴ・色。Phase 23）は `src/lib/brand.ts` と `NEXT_PUBLIC_BRAND`（nicoly / sunrise）で切り替える。画面に社名を書くときは `BRAND.name` / `BRAND.appName`、ページの題名は `pageTitle()`。会社ごとに環境（Supabase・Vercel）を分け、データは分ける。書類の正式な会社名は設定（DB）の会社名。
 - `.env` / `.env.local` はコミットしない。必要な変数は `.env.example` に追記する。
 - ダミーデータ（seed）は実在の人名・電話番号・口座を使わない。規模: スタッフ40人、取引先8社、協力会社10社、会場25か所、2か月分の現場100件程度と実績。
 - 実データ（スプレッドシートなど）をリポジトリに入れない。取り込みはアプリの CSV 取り込み画面から行う。

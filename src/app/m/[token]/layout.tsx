@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getMe } from "@/lib/mypage";
@@ -7,11 +8,11 @@ import { MypageTabs } from "./mypage-tabs";
 export async function generateMetadata({ params }: LayoutProps<"/m/[token]">): Promise<Metadata> {
   const { token } = await params;
   return {
-    title: "マイページ | NICOLY",
+    title: `マイページ | ${BRAND.name}`,
     robots: { index: false, follow: false, nocache: true },
     referrer: "no-referrer",
     manifest: `/m/${token}/manifest.webmanifest`,
-    appleWebApp: { capable: true, title: "NICOLY", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "default" },
   };
 }
 

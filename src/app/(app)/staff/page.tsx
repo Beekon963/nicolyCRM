@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ListDetail } from "@/components/app/list-detail";
 import { requireMember } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
@@ -5,7 +6,7 @@ import { listStaff } from "@/lib/data/staff";
 import { pickParams } from "@/lib/params";
 import { StaffList } from "./staff-list";
 
-export const metadata = { title: "スタッフ | NICOLY CRM" };
+export const metadata = { title: pageTitle("スタッフ") };
 
 export default async function StaffPage({ searchParams }: PageProps<"/staff">) {
   await requireMember();

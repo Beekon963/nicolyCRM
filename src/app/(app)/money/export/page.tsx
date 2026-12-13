@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { DownloadIcon } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { getExportStatus } from "@/lib/data/exports";
 import { formatYen } from "@/lib/money";
 import { MoneyHeader, monthParam } from "../money-header";
 
-export const metadata = { title: "書き出し | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("書き出し | お金") };
 
 function Download({ kind, month, children, disabled }: { kind: string; month: string; children: React.ReactNode; disabled?: boolean }) {
   if (disabled)

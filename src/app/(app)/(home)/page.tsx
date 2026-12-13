@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { StaffCount } from "@/app/(app)/events/event-list";
@@ -21,7 +22,7 @@ import { OfferRow } from "./offer-row";
 import { formatTimeRange } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "ホーム | NICOLY CRM" };
+export const metadata = { title: pageTitle("ホーム") };
 
 
 function Row({ href, children, alert, bar = alert }: { href: string; children: React.ReactNode; alert?: boolean; bar?: boolean }) {

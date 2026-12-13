@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import "server-only";
 import { formatLongJa, formatShortJa, formatTimeJst, toJstDateString } from "@/lib/date";
 import { CALENDAR_SCOPE, getAccessToken, readServiceAccount } from "@/lib/google/sheets";
@@ -110,7 +111,7 @@ export async function addBookingToCalendar(bookingId: string): Promise<void> {
     const start = new Date(data.slot.starts_at);
     const eventId = await cal.insert({
       summary: `${data.slot.title}: ${data.name}`,
-      description: [`お名前: ${data.name}`, data.contact && `連絡先: ${data.contact}`, data.memo && `メモ: ${data.memo}`, data.slot.meeting_url && `URL: ${data.slot.meeting_url}`, "（NICOLY CRM の予約から）"]
+      description: [`お名前: ${data.name}`, data.contact && `連絡先: ${data.contact}`, data.memo && `メモ: ${data.memo}`, data.slot.meeting_url && `URL: ${data.slot.meeting_url}`, `（${BRAND.appName} の予約から）`]
         .filter(Boolean)
         .join("\n"),
       start,

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,7 +14,7 @@ const DEFAULTS: GeneralSettings = {
   availabilityDeadlineDay: 10,
   reportWindowDays: 7,
   transportIncluded: false,
-  companyProfile: { name: "NICOLY", address: "", phone: "", email: "" },
+  companyProfile: { name: BRAND.name, address: "", phone: "", email: "" },
 };
 
 /** 金額に関係しない設定（オーナー・管理者が読める） */

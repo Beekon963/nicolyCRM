@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { ListDetail } from "@/components/app/list-detail";
 import { requireMember } from "@/lib/auth";
@@ -27,5 +28,5 @@ export default async function EventDetailPage({ params, searchParams }: PageProp
 export async function generateMetadata({ params }: PageProps<"/events/[id]">) {
   const { id } = await params;
   const d = await getEventDetail(id);
-  return { title: d ? `${d.event.date} ${d.venue.name} | NICOLY CRM` : "現場 | NICOLY CRM" };
+  return { title: pageTitle(d ? `${d.event.date} ${d.venue.name}` : "現場") };
 }

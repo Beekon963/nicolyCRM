@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { CheckCircle2Icon, ChevronRightIcon, CircleAlertIcon, LockIcon, LockOpenIcon } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { MoneyHeader, monthParam } from "../money-header";
 import { CloseMonthButton, UnlockMonthButton } from "./closing-actions";
 
-export const metadata = { title: "締め | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("締め | お金") };
 
 const at = (iso: string) => {
   const d = new Date(iso);

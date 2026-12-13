@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { analyze, type AnalysisGroup, type Basis, type GroupBy, RANGE_LABEL, type RangeKey, rangeOf } from "@/lib/analysis";
@@ -8,7 +9,7 @@ import { getMasters } from "@/lib/data/masters";
 import { pickParams } from "@/lib/params";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "実績の分析 | NICOLY CRM" };
+export const metadata = { title: pageTitle("実績の分析") };
 
 const BY_LABEL: Record<GroupBy, string> = { staff: "スタッフ別", venue: "会場別", client: "取引先別" };
 const HREF: Record<GroupBy, (id: string) => string> = {

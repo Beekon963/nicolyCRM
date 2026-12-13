@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { PrintButton } from "@/components/app/print-button";
@@ -6,7 +7,7 @@ import { getStatements } from "@/lib/data/statements";
 import { monthParam } from "../../money-header";
 import { StatementSheet, SummarySheet } from "../sheets";
 
-export const metadata = { title: "支払明細書（全員分） | お金 | NICOLY CRM" };
+export const metadata = { title: pageTitle("支払明細書（全員分） | お金") };
 
 /** ★ 一覧と全員分の明細書（Phase 13）。印刷すると1人1枚ずつになる */
 export default async function AllStatementsPage({ searchParams }: PageProps<"/money/statements/all">) {

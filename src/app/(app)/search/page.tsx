@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
@@ -8,7 +9,7 @@ import { COMPANY_KIND, STAFF_STATUS } from "@/lib/labels";
 import { digitsOnly, orLike, searchNorm } from "@/lib/search";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "検索 | NICOLY CRM" };
+export const metadata = { title: pageTitle("検索") };
 
 /** 横断検索（要件 §4.11）。ひらがな / カタカナ、電話番号のハイフン有無を吸収する */
 export default async function SearchPage({ searchParams }: PageProps<"/search">) {

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { ListDetail } from "@/components/app/list-detail";
 import { requireMember } from "@/lib/auth";
@@ -27,5 +28,5 @@ export default async function StaffDetailPage({ params, searchParams }: PageProp
 export async function generateMetadata({ params }: PageProps<"/staff/[id]">) {
   const { id } = await params;
   const detail = await getStaffDetail(id);
-  return { title: `${detail?.staff.name ?? "スタッフ"} | NICOLY CRM` };
+  return { title: pageTitle(detail?.staff.name ?? "スタッフ") };
 }

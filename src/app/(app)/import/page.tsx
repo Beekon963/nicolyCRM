@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
@@ -6,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ImportWizard } from "./import-wizard";
 import { SheetSyncPanel } from "./sheet-sync-panel";
 
-export const metadata = { title: "データ取り込み | NICOLY CRM" };
+export const metadata = { title: pageTitle("データ取り込み") };
 
 /** CSV 取り込み（オーナーのみ。日当などの金額項目を含むため。要件 §4.13） */
 export default async function ImportPage() {

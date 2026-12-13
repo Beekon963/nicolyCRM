@@ -1,9 +1,10 @@
+import { BRAND, pageTitle } from "@/lib/brand";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getAppUser } from "@/lib/auth";
 import { LoginForm } from "./login-form";
 
-export const metadata = { title: "ログイン | NICOLY CRM" };
+export const metadata = { title: pageTitle("ログイン") };
 
 const ERRORS: Record<string, string> = {
   not_allowed: "このアカウントは利用できません。オーナーに確認してください。",
@@ -24,7 +25,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-4 py-12">
       <div className="flex flex-col items-center gap-3">
         <Image src="/logo.png" alt="" width={96} height={74} priority />
-        <h1 className="text-2xl font-bold">NICOLY CRM</h1>
+        <h1 className="text-2xl font-bold">{BRAND.appName}</h1>
       </div>
       {error && (
         <p role="alert" className="rounded-md border border-status-alert/30 bg-status-alert-bg p-3 text-status-alert">

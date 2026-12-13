@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
@@ -8,7 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { AdminAvailability } from "./admin-availability";
 
-export const metadata = { title: "稼働可能日の代理入力 | NICOLY CRM" };
+export const metadata = { title: pageTitle("稼働可能日の代理入力") };
 
 export default async function AdminAvailabilityPage({ params, searchParams }: PageProps<"/availability/[staffId]">) {
   await requireMember();

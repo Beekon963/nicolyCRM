@@ -1,9 +1,10 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
 
 /** 研修の予約の画面（ログイン不要）。検索に載せない・リンク元を送らない */
 export const trainingMetadata: Metadata = {
-  title: "研修の予約 | NICOLY",
+  title: `研修の予約 | ${BRAND.name}`,
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
 };

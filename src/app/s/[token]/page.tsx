@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,7 +9,7 @@ import { addDays, monthOf, nextMonth, parse, todayJst } from "@/lib/date";
 import { loadSharedBoard } from "@/lib/data/shared-board";
 
 export const metadata: Metadata = {
-  title: "稼働表（見るだけ） | NICOLY",
+  title: `稼働表（見るだけ） | ${BRAND.name}`,
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
 };
@@ -47,7 +48,7 @@ export default async function SharedBoardPage({ params, searchParams }: PageProp
     <div className="flex min-h-dvh w-full flex-col">
       <header className="sticky top-0 z-40 flex items-center gap-2 border-b bg-background/95 px-4 py-2 backdrop-blur">
         <Image src="/logo.png" alt="" width={36} height={28} />
-        <h1 className="flex-1 truncate font-bold">NICOLY 稼働表（見るだけ）</h1>
+        <h1 className="flex-1 truncate font-bold">{BRAND.name} 稼働表（見るだけ）</h1>
       </header>
       <div className="flex items-center justify-between px-4 py-2">
         {month > min ? (

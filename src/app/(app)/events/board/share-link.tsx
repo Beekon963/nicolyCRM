@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { Share2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -62,7 +63,7 @@ export function ShareLink({ link, isOwner }: { link: ShareLinkState; isOwner: bo
                   <p className="rounded bg-muted p-2 text-sm break-all" data-testid="share-url">
                     {link.url}
                   </p>
-                  <ShareButtons text={`NICOLY の稼働表です（見るだけ）\n${link.url}`} />
+                  <ShareButtons text={`${BRAND.name} の稼働表です（見るだけ）\n${link.url}`} />
                 </>
               )}
               {isOwner && (

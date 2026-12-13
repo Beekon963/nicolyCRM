@@ -1,9 +1,10 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { UsersClient } from "./users-client";
 
-export const metadata = { title: "ユーザー | 設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("ユーザー | 設定") };
 
 export default async function UsersPage() {
   const me = await requireOwner();

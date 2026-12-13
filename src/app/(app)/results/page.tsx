@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ClipboardListIcon } from "lucide-react";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
@@ -9,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { ConfirmEventButton, ResultRow, type ResultAssignment } from "./result-row";
 
-export const metadata = { title: "実績確認 | NICOLY CRM" };
+export const metadata = { title: pageTitle("実績確認") };
 
 export default async function ResultsPage({ searchParams }: PageProps<"/results">) {
   await requireMember();

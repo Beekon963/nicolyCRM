@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { CompanyName } from "@/components/app/company-name";
 import { PageHeader } from "@/components/app/page-header";
@@ -10,7 +11,7 @@ import { siteUrl } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { CandidatePicker, type Candidate } from "./candidate-picker";
 
-export const metadata = { title: "候補を探す | NICOLY CRM" };
+export const metadata = { title: pageTitle("候補を探す") };
 
 export default async function CandidatesPage({ params }: PageProps<"/events/[id]/candidates">) {
   await requireMember();

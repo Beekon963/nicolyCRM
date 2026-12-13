@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { ListDetail } from "@/components/app/list-detail";
 import { requireMember } from "@/lib/auth";
 import { todayJst } from "@/lib/date";
@@ -5,7 +6,7 @@ import { COMPANY_FILTER_KEYS, listActiveUsers, listCompanies } from "@/lib/data/
 import { pickParams } from "@/lib/params";
 import { CompanyList } from "./company-list";
 
-export const metadata = { title: "営業 | NICOLY CRM" };
+export const metadata = { title: pageTitle("営業") };
 
 export default async function SalesPage({ searchParams }: PageProps<"/sales">) {
   const user = await requireMember();

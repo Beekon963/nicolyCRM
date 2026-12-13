@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { CameraIcon, ChevronLeftIcon, ChevronRightIcon, FileDownIcon, PlusIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
@@ -9,7 +10,7 @@ import { addDays, formatLongJa, monthOf, nextMonth, parse } from "@/lib/date";
 import { formatYen } from "@/lib/money/format";
 import { monthParam } from "../money/money-header";
 
-export const metadata = { title: "会社の経費 | NICOLY CRM" };
+export const metadata = { title: pageTitle("会社の経費") };
 
 /**
  * ★ 会社の経費（Phase 16。オーナーだけ）。月ごとの合計（今のシートの「合計金額・記録件数」）と、

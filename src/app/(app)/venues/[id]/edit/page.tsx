@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
@@ -6,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isVenueColor } from "@/lib/venue-colors";
 import { VenueForm } from "../../venue-form";
 
-export const metadata = { title: "会場を編集 | NICOLY CRM" };
+export const metadata = { title: pageTitle("会場を編集") };
 
 export default async function EditVenuePage({ params }: PageProps<"/venues/[id]/edit">) {
   await requireMember();

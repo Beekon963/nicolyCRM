@@ -1,10 +1,11 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { isDateString } from "@/lib/date";
 import { eventFormOptions } from "@/lib/data/event-form-options";
 import { EventForm } from "../event-form";
 
-export const metadata = { title: "現場を作る | NICOLY CRM" };
+export const metadata = { title: pageTitle("現場を作る") };
 
 export default async function NewEventPage({ searchParams }: PageProps<"/events/new">) {
   await requireMember();

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireOwner } from "@/lib/auth";
 import { getMasters } from "@/lib/data/masters";
@@ -6,7 +7,7 @@ import { ExportSettingsForm } from "./export-settings-form";
 import { MoneySettingsForm } from "./money-settings-form";
 import { RankRulesForm } from "./rank-rules-form";
 
-export const metadata = { title: "お金の設定 | 設定 | NICOLY CRM" };
+export const metadata = { title: pageTitle("お金の設定 | 設定") };
 
 export default async function MoneySettingsPage() {
   await requireOwner();

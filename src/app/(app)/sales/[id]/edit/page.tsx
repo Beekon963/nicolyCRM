@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { isCarrier } from "@/lib/carriers";
 import { PageHeader } from "@/components/app/page-header";
@@ -5,7 +6,7 @@ import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { CompanyForm } from "../../company-form";
 
-export const metadata = { title: "会社を編集 | NICOLY CRM" };
+export const metadata = { title: pageTitle("会社を編集") };
 
 export default async function EditCompanyPage({ params }: PageProps<"/sales/[id]/edit">) {
   await requireMember();

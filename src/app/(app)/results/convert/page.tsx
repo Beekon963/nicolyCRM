@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/brand";
 import { PageHeader } from "@/components/app/page-header";
 import { requireMember } from "@/lib/auth";
 import { parse, todayJst, weekdayJa } from "@/lib/date";
@@ -5,7 +6,7 @@ import { dictFor, loadAliases, loadClientItemNames } from "@/lib/data/report-dic
 import { createClient } from "@/lib/supabase/server";
 import { ConvertClient } from "./convert-client";
 
-export const metadata = { title: "LINEの報告を変換 | 実績確認 | NICOLY CRM" };
+export const metadata = { title: pageTitle("LINEの報告を変換 | 実績確認") };
 
 /**
  * LINE に書いた報告（いつもの書き方）を、取引先の公認名称・書式に直す（Phase 8）。
