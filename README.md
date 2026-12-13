@@ -2,6 +2,8 @@
 
 NICOLY の社内CRM（現場・アサイン・実績・営業・お金の管理）。
 
+同じコードを別の会社（サンライズ）でも使う。画面の社名・ロゴ・色は環境変数 `NEXT_PUBLIC_BRAND`（`nicoly` / `sunrise`）で切り替わり、会社ごとに Supabase・Vercel を分けてデータを分ける（`docs/setup-sunrise.md`）。
+
 | ドキュメント | 内容 |
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | 要件定義（原文） |

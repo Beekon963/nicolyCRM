@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRANDS, brandKey, pageTitle, logoSize } from "./brand";
 
@@ -57,5 +59,22 @@ describe("logoSize", () => {
   it("NICOLY のロゴは横長で、縦横比を保つ", () => {
     expect(logoSize(28, "nicoly")).toEqual({ width: 36, height: 28 });
     expect(logoSize(62, "nicoly").width).toBeGreaterThan(62);
+  });
+});
+
+describe("ブランドの画像", () => {
+  it("ロゴ・アイコン・タブのアイコンの画像が public にそろっている（両方の会社）", () => {
+    for (const brand of Object.values(BRANDS)) {
+      const urls = [
+        brand.logo.src,
+        ...Object.values(brand.icons),
+        ...Object.values(brand.favicon),
+      ];
+      for (const url of urls)
+        expect(
+          existsSync(join(process.cwd(), "public", url)),
+          `${brand.key}: ${url}`,
+        ).toBe(true);
+    }
   });
 });

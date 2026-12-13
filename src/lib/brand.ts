@@ -19,6 +19,8 @@ export type Brand = {
   logo: { src: string; width: number; height: number };
   /** ホーム画面に追加したときのアイコン（public の下） */
   icons: { icon192: string; icon512: string; maskable512: string };
+  /** ブラウザのタブのアイコン（PNG 64px と ico）と iPhone のホーム画面のアイコン（180px。透明なし） */
+  favicon: { png: string; ico: string; apple: string };
 };
 
 export const BRANDS: Record<BrandKey, Brand> = {
@@ -33,6 +35,11 @@ export const BRANDS: Record<BrandKey, Brand> = {
       icon512: "/icons/icon-512.png",
       maskable512: "/icons/maskable-512.png",
     },
+    favicon: {
+      png: "/icons/favicon-64.png",
+      ico: "/icons/favicon.ico",
+      apple: "/icons/apple-icon-180.png",
+    },
   },
   sunrise: {
     key: "sunrise",
@@ -44,6 +51,11 @@ export const BRANDS: Record<BrandKey, Brand> = {
       icon192: "/brands/sunrise/icons/icon-192.png",
       icon512: "/brands/sunrise/icons/icon-512.png",
       maskable512: "/brands/sunrise/icons/maskable-512.png",
+    },
+    favicon: {
+      png: "/brands/sunrise/icons/favicon-64.png",
+      ico: "/brands/sunrise/icons/favicon.ico",
+      apple: "/brands/sunrise/icons/apple-icon-180.png",
     },
   },
 };
